@@ -1,0 +1,49 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hey", "Hello", "Good day", "What's up?"],
+      "responses": ["Hello!", "Hey there!", "Hi, how can I help you today?"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you later", "Goodbye", "Stop", "shut down"],
+      "responses": ["Goodbye!", "See you later!", "Have a nice day!"]
+    },
+    {
+      "tag": "get_time",
+      "patterns": ["What time is it?", "Tell me the current time", "What's the time?"],
+      "responses": []
+    },
+    {
+      "tag": "get_weather",
+      "patterns": ["What's the weather like?", "Tell me the weather", "How is the weather today?", "Will I need an umbrella?"],
+      "responses": []
+    },
+    {
+      "tag": "get_date",
+      "patterns": ["What is the date today?", "Tell me today's date", "What date is it?"],
+      "responses": []
+    },
+    {
+      "tag": "get_day",
+      "patterns": ["What day is it today?", "What is the day of the week?", "Which day is it?"],
+      "responses": []
+    },
+    {
+      "tag": "search_web",
+      "patterns": ["Search for a cute cat", "Google the capital of France", "Look up how to make pasta", "Find information on Albert Einstein"],
+      "responses": []
+    },
+    {
+      "tag": "set_reminder",
+      "patterns": ["Set a reminder", "Remind me to check the oven", "Can you set a reminder for me"],
+      "responses": ["Reminder set!", "Okay, I will remind you.", "Consider it done."]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["Thanks", "Thank you", "That's helpful"],
+      "responses": ["You're welcome!", "Any time!", "My pleasure!"]
+    }
+  ]
+}
