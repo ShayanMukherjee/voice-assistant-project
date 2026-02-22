@@ -8,12 +8,10 @@ from tensorflow.keras.layers import Dense, Dropout
 from tensorflow.keras.optimizers import SGD
 import os
 
-# Create directories if they don't exist
 if not os.path.exists('backend/trained_model'):
     os.makedirs('backend/trained_model')
 
-# Download NLTK data (if not already downloaded)
-# NEW, CORRECTED CODE
+
 try:
     nltk.data.find('tokenizers/punkt')
 except LookupError:
@@ -50,7 +48,6 @@ tags = sorted(list(set(tags)))
 pickle.dump(words, open('backend/trained_model/words.pkl', 'wb'))
 pickle.dump(tags, open('backend/trained_model/tags.pkl', 'wb'))
 
-# 2. Create Training Data (Bag of Words)
 training = []
 output_empty = [0] * len(tags)
 
@@ -71,7 +68,6 @@ training = np.array(training, dtype=object)
 train_x = list(training[:, 0])
 train_y = list(training[:, 1])
 
-# 3. Build and Train the Neural Network Model
 model = Sequential()
 model.add(Dense(128, input_shape=(len(train_x[0]),), activation='relu'))
 model.add(Dropout(0.5))
@@ -84,7 +80,6 @@ model.compile(loss='categorical_crossentropy', optimizer=sgd, metrics=['accuracy
 
 hist = model.fit(np.array(train_x), np.array(train_y), epochs=200, batch_size=5, verbose=1)
 
-# 4. Save the Model
 model.save('backend/trained_model/intent_model.h5', hist)
 
 print("Model training complete and saved.")

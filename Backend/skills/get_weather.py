@@ -1,6 +1,6 @@
 import requests
 
-def get_weather_info(city="Ludhiana"):
+def get_weather_info(city):
     """Fetch the weather information for a given city."""
     # NOTE: Replace with your actual OpenWeatherMap API key
     api_key = "51c1945f987ecf18ad879e8906d669f5"
